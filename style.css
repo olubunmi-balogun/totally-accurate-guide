@@ -251,7 +251,141 @@ footer {
 }
 
 
-/* ---------- 9. DARK MODE (toggled by JavaScript in Activity 8) ---------- */
+/* ---------- 9. LOGBOOK PAGE: SPECIMEN LOG AND FIELD CONDITIONS ---------- */
+
+.field-label {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #1a3a5c;
+}
+
+select {
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  padding: 8px 10px;
+  border: 1px solid #c3d0e0;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #222222;
+}
+
+#trait-input {
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  padding: 8px 10px;
+  border: 1px solid #c3d0e0;
+  border-radius: 4px;
+  flex: 1 1 220px;
+}
+
+.btn:disabled {
+  background-color: #b9c4d1;
+  border-color: #b9c4d1;
+  color: #f0f0f0;
+  cursor: not-allowed;
+}
+
+.btn-small {
+  font-size: 0.8rem;
+  padding: 5px 10px;
+}
+
+.hint-text {
+  font-size: 0.86rem;
+  color: #555555;
+  margin: 0;
+}
+
+.meter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 6px 0 10px 0;
+}
+
+.log-message {
+  min-height: 20px;
+  margin: 0 0 12px 0;
+  font-style: italic;
+}
+
+/* The list the visitor builds. Items are created by JavaScript. */
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.log-empty {
+  background-color: #eef2f7;
+  border: 1px dashed #c3d0e0;
+  border-radius: 4px;
+  padding: 14px;
+  color: #555555;
+  font-style: italic;
+}
+
+.log-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background-color: #ffffff;
+  border: 1px solid #c3d0e0;
+  border-left: 5px solid #c9a227;
+  border-radius: 4px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+
+.log-tag {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.74rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #fdfcf9;
+  background-color: #1a3a5c;
+  border-radius: 3px;
+  padding: 4px 8px;
+}
+
+.log-text {
+  flex: 1 1 200px;
+}
+
+/* Field Conditions panel */
+
+.conditions-output {
+  background-color: #eef2f7;
+  border: 1px solid #c3d0e0;
+  border-radius: 4px;
+  padding: 18px 20px;
+  margin-top: 14px;
+  min-height: 70px;
+}
+
+.conditions-output h3 {
+  color: #1a3a5c;
+  margin-bottom: 4px;
+}
+
+.conditions-summary {
+  font-size: 1.05rem;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.attribution {
+  font-size: 0.82rem;
+  color: #666666;
+  margin-top: 10px;
+}
+
+
+/* ---------- 10. DARK MODE (toggled by JavaScript in Activity 8) ---------- */
 
 body.dark-mode {
   background-color: #14181f;
@@ -340,7 +474,56 @@ body.dark-mode .error-text {
 }
 
 
-/* ---------- 10. RESPONSIVE DESIGN (MEDIA QUERY) ---------- */
+
+body.dark-mode select,
+body.dark-mode #trait-input {
+  background-color: #1e242e;
+  border-color: #3a4556;
+  color: #e6e6e6;
+}
+
+body.dark-mode .field-label {
+  color: #e8c547;
+}
+
+body.dark-mode .hint-text,
+body.dark-mode .attribution {
+  color: #9aa3ad;
+}
+
+body.dark-mode .btn:disabled {
+  background-color: #3a4556;
+  border-color: #3a4556;
+  color: #7d8793;
+}
+
+body.dark-mode .log-item,
+body.dark-mode .log-empty,
+body.dark-mode .conditions-output {
+  background-color: #1e242e;
+  border-color: #3a4556;
+  color: #e6e6e6;
+}
+
+body.dark-mode .log-item {
+  border-left-color: #e8c547;
+}
+
+body.dark-mode .log-empty {
+  color: #9aa3ad;
+}
+
+body.dark-mode .log-tag {
+  background-color: #e8c547;
+  color: #14181f;
+}
+
+body.dark-mode .attribution a {
+  color: #8fc4ff;
+}
+
+
+/* ---------- 11. RESPONSIVE DESIGN (MEDIA QUERY) ---------- */
 
 @media (max-width: 640px) {
 
@@ -380,5 +563,20 @@ body.dark-mode .error-text {
 
   img {
     width: 100%;
+  }
+
+  /* Logbook controls stack rather than crowding on a narrow screen */
+  .control-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .meter-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .log-item {
+    align-items: flex-start;
   }
 }

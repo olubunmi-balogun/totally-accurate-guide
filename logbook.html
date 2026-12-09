@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Field Logbook: Bunmi Balogun</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <h1>Field Logbook</h1>
+    <p><em>Record your own observations. The guide accepts submissions from the public.</em></p>
+    <nav id="site-nav">
+      <a href="index.html">Home</a>
+      <a href="classified.html">Classified</a>
+      <a href="logbook.html">Logbook</a>
+      <button class="btn" id="theme-button">Switch to dark mode</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ ACTIVITY 9: INTERACTIVE FEATURE ============ -->
+    <section id="specimen-log">
+      <h2>Specimen Log</h2>
+      <p>Field guides are revised by the people who use them. Add your own observations below. Entries are held for this visit only, which is the polite way of saying nothing is saved anywhere.</p>
+
+      <div class="control-row">
+        <label class="field-label" for="trait-category">Category</label>
+        <select id="trait-category">
+          <option value="Ability">Ability</option>
+          <option value="Hazard">Hazard</option>
+          <option value="Habit">Habit</option>
+        </select>
+      </div>
+
+      <p id="category-hint" class="hint-text">Abilities are things the subject can do on purpose.</p>
+
+      <div class="control-row">
+        <input type="text" id="trait-input" maxlength="60" placeholder="Describe one observation">
+        <button class="btn" id="add-trait-button" disabled>Add to log</button>
+      </div>
+
+      <div class="meter-row">
+        <span id="char-counter" class="hint-text">0 of 60 characters</span>
+        <span id="entry-counter" class="hint-text">0 of 6 entries recorded</span>
+      </div>
+
+      <p id="log-message" class="log-message"></p>
+
+      <ul id="log-list" class="log-list"></ul>
+    </section>
+
+    <!-- ============ ACTIVITY 10: PUBLIC API ============ -->
+    <section id="field-conditions">
+      <h2>Field Conditions</h2>
+      <p>Sightings of this specimen have been reported across four countries. Choose a station and the logbook will request current conditions there from a live weather service.</p>
+
+      <div class="control-row">
+        <label class="field-label" for="station-select">Station</label>
+        <select id="station-select">
+          <option value="lagos">Lagos, Nigeria</option>
+          <option value="accra">Accra, Ghana</option>
+          <option value="nairobi">Nairobi, Kenya</option>
+          <option value="toronto">Toronto, Canada</option>
+        </select>
+        <button class="btn" id="conditions-button">Request conditions</button>
+      </div>
+
+      <div id="conditions-output" class="conditions-output">
+        <p class="hint-text">No station contacted yet.</p>
+      </div>
+
+      <p class="attribution">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>, used under the CC BY 4.0 licence.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Logbook entries are not reviewed, verified, or taken especially seriously.</p>
+    <p><a href="index.html">&larr; Return to the field guide</a></p>
+  </footer>
+
+</body>
+</html>

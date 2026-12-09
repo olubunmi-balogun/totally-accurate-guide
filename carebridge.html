@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareBridge: Caregiver Verification</title>
+  <link rel="stylesheet" href="carebridge.css">
+  <script src="carebridge.js" defer></script>
+</head>
+<body>
+
+  <header id="site-header">
+    <p class="wordmark">CareBridge</p>
+    <h1>Check a caregiver before you contact them</h1>
+    <p class="standfirst">Care work has no shortage of trustworthy people. It has a shortage of proof that travels with them.</p>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <p>Educational assistants, personal support workers and early childhood educators have already passed a Vulnerable Sector Check in order to hold their main job. A family hiring privately cannot see any of that. CareBridge makes the screening visible, and keeps it current.</p>
+    </section>
+
+    <section id="checker">
+      <h2>Verification panel</h2>
+
+      <div class="control-row">
+        <label class="field-label" for="caregiver-select">Caregiver</label>
+        <select id="caregiver-select">
+          <option value="amara">Amara O. — Educational assistant</option>
+          <option value="daniel">Daniel R. — Personal support worker</option>
+          <option value="priya">Priya S. — Early childhood educator</option>
+        </select>
+      </div>
+
+      <article id="profile-card" class="profile-card">
+        <div class="profile-head">
+          <h3 id="caregiver-name">Amara O.</h3>
+          <span id="status-badge" class="badge">Checking</span>
+        </div>
+        <p id="caregiver-role" class="role-line">Educational assistant</p>
+
+        <div class="figures">
+          <span id="match-score" class="figure figure-match"></span>
+          <span id="hourly-rate" class="figure"></span>
+        </div>
+
+        <ul class="check-list">
+          <li class="check" id="check-identity">
+            <span class="check-mark"></span>
+            <span class="check-label">Identity verified</span>
+            <span class="check-detail"></span>
+          </li>
+          <li class="check" id="check-attestation">
+            <span class="check-mark"></span>
+            <span class="check-label">Institution attestation</span>
+            <span class="check-detail"></span>
+          </li>
+          <li class="check" id="check-screening">
+            <span class="check-mark"></span>
+            <span class="check-label">Vulnerable Sector Check</span>
+            <span class="check-detail"></span>
+          </li>
+        </ul>
+
+        <p id="verdict" class="verdict"></p>
+
+        <button id="contact-button" class="btn">Request contact</button>
+        <p id="contact-output" class="contact-output"></p>
+      </article>
+
+      <p class="disclaimer">Demonstration data. These are not real people and no screening records are stored.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>CareBridge, a front-end prototype. Built for DG8002 by Olubunmi Balogun.</p>
+    <p><a href="index.html">Field Guide site &rarr;</a></p>
+  </footer>
+
+</body>
+</html>
